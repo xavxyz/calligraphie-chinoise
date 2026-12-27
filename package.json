@@ -15,6 +15,8 @@
     "test": "node scripts/test-dist.ts",
     "check:pr": "node scripts/check-pr.ts",
     "verify": "node scripts/verify.ts",
+    "explore:opening": "node scripts/explore-opening.ts",
+    "verify:opening": "node scripts/verify-opening.ts",
     "preview": "astro preview"
   },
   "dependencies": {

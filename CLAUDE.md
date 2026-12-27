@@ -12,6 +12,8 @@ Les cinq labels par défaut : `needs-triage`, `needs-info`, `ready-for-agent`, `
 
 Pour voir la page dans un vrai Chrome, ou savoir si un changement se voit : le skill `verify-calligraphie-libre`.
 
+Après un changement de `src/components/Opening.astro` ou `src/components/OpeningScroll.astro` : le skill `verify-bascule-ouverture`.
+
 ### Docs de domaine
 
 Single-context : `GLOSSARY.md` et `docs/adr/` à la racine. Voir `docs/agents/domain.md`.
