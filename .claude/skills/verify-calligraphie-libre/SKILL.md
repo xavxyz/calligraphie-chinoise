@@ -5,7 +5,7 @@ description: Conduit le site Calligraphie libre (page web Astro) dans un vrai Ch
 
 # Vérifier Calligraphie libre
 
-Le site est statique : l'accueil `/` et la planche `/planche/`. Toutes les commandes se lancent à la racine du dépôt et passent par `scripts/verify.ts`. Il faut Google Chrome ; `VERIFY_CHROME=<chemin>` en désigne un autre.
+Le site est statique : l'accueil `/`, le manifeste `/libre/` et la planche `/libre/planche/`. Toutes les commandes se lancent à la racine du dépôt et passent par `scripts/verify.ts`. Il faut Google Chrome ; `VERIFY_CHROME=<chemin>` en désigne un autre.
 
 ## Lancer
 

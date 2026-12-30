@@ -10,8 +10,8 @@ La page s'ouvre entière, vue de loin, son titre en colonne. Le défilement la f
 
 ## How to get to it (user POV)
 
-- Ouvrir `/` sans ancre, puis défiler.
-- Ouvrir `/` avec « réduire les animations » activé dans le système.
+- Ouvrir `/libre/` sans ancre, puis défiler.
+- Ouvrir `/libre/` avec « réduire les animations » activé dans le système.
 
 ## Driving it with verify
 
@@ -22,6 +22,6 @@ Preconditions: celles de l'index.
 
 ## Gotchas
 
-- Une ancre ou un rechargement plus bas saute l'ouverture : partir de `/`.
+- Une ancre ou un rechargement plus bas saute l'ouverture : partir de `/libre/`.
 - L'échelle de départ dépend de la fenêtre : environ 0,10 en 1440 px, 0,30 au moins sur un téléphone.
 - L'effet demande `animation-timeline: scroll()`. Un navigateur sans cette prise en charge ouvre à 100 %, et c'est voulu.

@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { Page } from "playwright-core";
+import { MANIFESTO_PATH } from "../src/site.ts";
 import { buildHere, compareRenders, git, openBrowser, serve, settle } from "./render.ts";
 
 const HOME = resolve(".verify");
@@ -74,7 +75,7 @@ async function doctor() {
     running.sources === sources(),
     "Les sources ont changé depuis le build : `stop`, puis `launch`.",
   );
-  const html = await (await fetch(running.origin)).text();
+  const html = await (await fetch(running.origin + MANIFESTO_PATH)).text();
   check(html.includes("自由書法"), "La page servie n'est pas celle du site.");
   const browser = await openBrowser();
   console.log(`Sain : ${running.origin}, sources ${running.sources}, Chrome ${browser.version()}`);
@@ -116,7 +117,7 @@ const choose = (page: Page, name: string) =>
 
 const JOURNEYS: Record<string, (page: Page, origin: string, step: Step) => Promise<void>> = {
   async ouverture(page, origin, step) {
-    await page.goto(origin);
+    await page.goto(origin + MANIFESTO_PATH);
     await settle(page);
     const scale = () =>
       page.locator("main").evaluate((main) => Number(getComputedStyle(main).scale));
@@ -140,7 +141,7 @@ const JOURNEYS: Record<string, (page: Page, origin: string, step: Step) => Promi
   },
 
   async langue(page, origin, step) {
-    await page.goto(`${origin}/#p3`);
+    await page.goto(`${origin}${MANIFESTO_PATH}#p3`);
     await settle(page);
     check(await text(page, "#p3", "zh").isVisible(), "Le chinois manque au départ.");
     check(await text(page, "#p3", "fr").isVisible(), "Le français manque au départ.");
@@ -174,7 +175,7 @@ const JOURNEYS: Record<string, (page: Page, origin: string, step: Step) => Promi
   },
 
   async manifeste(page, origin, step) {
-    await page.goto(origin);
+    await page.goto(origin + MANIFESTO_PATH);
     await settle(page);
     const stops: [string, () => boolean][] = [
       ["paragraphe-1", () => document.querySelector("#p1")!.getBoundingClientRect().top < 300],
@@ -198,13 +199,13 @@ const JOURNEYS: Record<string, (page: Page, origin: string, step: Step) => Promi
   },
 
   async reprise(page, origin, step) {
-    await page.goto(`${origin}/#p7`);
+    await page.goto(`${origin}${MANIFESTO_PATH}#p7`);
     await settle(page);
     const anchored = await top(page, "#p7");
     check(anchored >= -1 && anchored < 300, `L'ancre #p7 arrive à ${anchored} px du haut.`);
     await step("ancre", { top: anchored });
 
-    await page.goto(`${origin}/?sans-ancre`);
+    await page.goto(`${origin}${MANIFESTO_PATH}?sans-ancre`);
     await settle(page);
     await wheelUntil(
       page,
@@ -221,7 +222,7 @@ const JOURNEYS: Record<string, (page: Page, origin: string, step: Step) => Promi
   },
 
   async planche(page, origin, step) {
-    await page.goto(`${origin}/planche/`);
+    await page.goto(`${origin}${MANIFESTO_PATH}planche/`);
     await settle(page);
     const figures = await page.locator("figure").count();
     const announced = parseInt(await page.locator("header p").innerText());
@@ -237,7 +238,7 @@ const JOURNEYS: Record<string, (page: Page, origin: string, step: Step) => Promi
     check(empty === 0, `${empty} écritures sans largeur.`);
     await step("planche", { écritures: figures });
     await page.getByRole("link", { name: "Calligraphie libre" }).click();
-    await page.waitForURL(`${origin}/`);
+    await page.waitForURL(origin + MANIFESTO_PATH);
     await settle(page);
     await step("retour-au-site", { adresse: page.url() });
   },

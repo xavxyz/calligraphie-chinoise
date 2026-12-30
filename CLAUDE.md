@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-Les issues vivent dans les issues GitHub de `xavxyz/calligraphie-libre`, via `gh`. Voir `docs/agents/issue-tracker.md`.
+Les issues vivent dans les issues GitHub de `xavxyz/calligraphie-chinoise`, via `gh`. Voir `docs/agents/issue-tracker.md`.
 
 ### Labels de triage
 

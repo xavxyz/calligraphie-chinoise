@@ -10,3 +10,35 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# L'adresse principale est calligraphiechinoise.fr ; Netlify y mène déjà son www.
+[[redirects]]
+  from = "https://calligraphie-chinoise.fr/*"
+  to = "https://calligraphiechinoise.fr/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.calligraphie-chinoise.fr/*"
+  to = "https://calligraphiechinoise.fr/:splat"
+  status = 301
+  force = true
+
+# L'ancienne adresse, où le manifeste était à la racine.
+[[redirects]]
+  from = "https://calligraphie-libre.netlify.app/"
+  to = "https://calligraphiechinoise.fr/libre/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://calligraphie-libre.netlify.app/planche/*"
+  to = "https://calligraphiechinoise.fr/libre/planche/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://calligraphie-libre.netlify.app/*"
+  to = "https://calligraphiechinoise.fr/:splat"
+  status = 301
+  force = true

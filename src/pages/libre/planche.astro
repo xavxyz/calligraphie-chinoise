@@ -1,10 +1,10 @@
 ---
-import "../styles/global.css";
-import Written from "../components/Written.astro";
-import geistMono from "../fonts/geist-mono.woff2?url";
-import twKai from "../fonts/tw-kai.woff2?url";
-import { SITE_NAME } from "../site.ts";
-import { writings } from "../writings.ts";
+import "../../styles/global.css";
+import Written from "../../components/Written.astro";
+import geistMono from "../../fonts/geist-mono.woff2?url";
+import twKai from "../../fonts/tw-kai.woff2?url";
+import { MANIFESTO_PATH, SITE_NAME } from "../../site.ts";
+import { writings } from "../../writings.ts";
 
 /** Toutes les occurrences nettes, par caractère, avec leur source. */
 const groups = [...Map.groupBy(writings, ({ character }) => character)].sort(
@@ -12,7 +12,7 @@ const groups = [...Map.groupBy(writings, ({ character }) => character)].sort(
 );
 const title = `Planche des écritures · ${SITE_NAME.fr}`;
 const description = "Les écritures de 戈, relevées sur ses scans, par caractère.";
-const url = new URL("/planche/", Astro.site);
+const url = new URL(`${MANIFESTO_PATH}planche/`, Astro.site);
 ---
 
 <!doctype html>
@@ -34,7 +34,7 @@ const url = new URL("/planche/", Astro.site);
         {writings.length} écritures de <span lang="zh-Hant">戈</span>, relevées sur ses scans. En
         gris, les {writings.filter(({ regular }) => regular).length} formes régulières.
       </p>
-      <a href="/">{SITE_NAME.fr}</a>
+      <a href={MANIFESTO_PATH}>{SITE_NAME.fr}</a>
     </header>
     <main>
       {groups.map(([character, set]) => (

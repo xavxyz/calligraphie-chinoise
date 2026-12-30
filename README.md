@@ -1,6 +1,14 @@
-# 自由書法 · Calligraphie libre
+# 書法 · Calligraphie chinoise
 
-Le site du manifeste de 山山 sur la calligraphie libre, en chinois et en français, sur une page. En ligne sur https://calligraphie-libre.netlify.app ; domaine prévu : calligraphie-libre.fr.
+Le site https://calligraphiechinoise.fr :
+
+| Adresse | Page |
+| --- | --- |
+| `/` | l'accueil, 書法 en colonne |
+| `/libre/` | 自由書法 · Calligraphie libre, le manifeste de 山山, en chinois et en français, sur une page |
+| `/libre/planche/` | toutes les écritures relevées |
+
+calligraphie-chinoise.fr et l'ancienne adresse, calligraphie-libre.netlify.app, y mènent en 301 (`netlify.toml`). Les domaines sont chez Gandi, le site chez Netlify.
 
 ![Le paragraphe 7 : 龍騰虎躍 en régulière, dans les neuf cases du 九宮格, puis les mêmes caractères écrits librement par 戈](docs/images/une-image-et-mille.png)
 
@@ -12,7 +20,7 @@ Le site du manifeste de 山山 sur la calligraphie libre, en chinois et en fran�
 | `pnpm dev` | sert le site en local |
 | `pnpm check` | compare le manifeste à son original, vérifie la police, puis les types |
 | `pnpm build` | lance `check`, bâtit le site dans `dist`, puis lance `test` |
-| `pnpm test` | vérifie que `dist/index.html` porte les 18 paragraphes au caractère près |
+| `pnpm test` | vérifie que `dist/libre/index.html` porte les 18 paragraphes au caractère près |
 | `pnpm check:pr <n>` | vérifie que la PR porte ses captures si son changement se voit |
 | `pnpm verify <commande>` | conduit la page dans Chrome, ou compare son rendu à `main` |
 | `pnpm fonts` | tire de nouveau les polices de `src/fonts` |
@@ -65,7 +73,7 @@ Les estampages de stèles (嶧山碑, 史晨碑) ont été essayés puis écart�
 
 Le paragraphe 7 (`src/components/Images.astro`) est réglé au carreau jusqu'à sa virgule : la phrase, puis 龍騰虎躍 en régulière. Ensuite viennent huit lignes de 龍騰虎躍, écrites par 戈. Les autres écritures font le champ du bas de page (`src/components/Field.astro`).
 
-Chaque écriture vient d'un scan de `bei-shan-lin-shui` : `scripts/writings.py` la détoure sans la redessiner, et note sa pièce et son cadre dans `src/writings.json`. Les formes régulières, marquées `regular`, ne paraissent pas du côté libre. `pnpm test` échoue si une écriture paraît deux fois. La route `/planche` (`src/pages/planche.astro`) montre toutes les écritures relevées, régulières comprises, avec leur pièce. Les essais du paragraphe sont dans `prototypes`, bâtis à part.
+Chaque écriture vient d'un scan de `bei-shan-lin-shui` : `scripts/writings.py` la détoure sans la redessiner, et note sa pièce et son cadre dans `src/writings.json`. Les formes régulières, marquées `regular`, ne paraissent pas du côté libre. `pnpm test` échoue si une écriture paraît deux fois. La route `/libre/planche/` (`src/pages/libre/planche.astro`) montre toutes les écritures relevées, régulières comprises, avec leur pièce. Les essais du paragraphe sont dans `prototypes`, bâtis à part.
 
 ## Les mots appuyés et les planches
 

@@ -1,21 +1,11 @@
 ---
 import "../styles/global.css";
-import Colophon from "../components/Colophon.astro";
-import Footer from "../components/Footer.astro";
-import Hero from "../components/Hero.astro";
-import LanguageSwitch from "../components/LanguageSwitch.astro";
-import Manifesto from "../components/Manifesto.astro";
-import Opening from "../components/Opening.astro";
-import OpeningScroll from "../components/OpeningScroll.astro";
-import Styles from "../components/Styles.astro";
-import TextScale from "../components/TextScale.astro";
-import geistMono from "../fonts/geist-mono.woff2?url";
-import twKai from "../fonts/tw-kai.woff2?url";
-import { manifesto } from "../manifesto.ts";
-import { SITE_NAME } from "../site.ts";
+import { HOME_NAME } from "../site.ts";
+import title from "../title.json" with { type: "json" };
 
-const title = `${SITE_NAME.zh} · ${SITE_NAME.fr}`;
-const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
+/** 書 et 法, tels que 戈 les a calligraphiés pour le titre du manifeste, en colonne. */
+const column = title.filter(({ text }) => HOME_NAME.zh.includes(text));
+const width = Math.max(...column.map((glyph) => glyph.width));
 ---
 
 <!doctype html>
@@ -23,54 +13,39 @@ const description = `${manifesto.title}. ${manifesto.frenchTitle}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={Astro.site} />
-    <meta property="og:locale" content="fr_FR" />
+    <title>{`${HOME_NAME.zh} · ${HOME_NAME.fr}`}</title>
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href={twKai} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={geistMono} as="font" type="font/woff2" crossorigin />
-    <Opening />
   </head>
   <body>
-    <TextScale />
-    {/* La pastille suit la lecture et s'arrête avec elle, au colophon. */}
-    <div class="reading">
-      <LanguageSwitch />
-      <main>
-        <Hero />
-        <Styles />
-        <Manifesto />
-        <Colophon />
-      </main>
-      <OpeningScroll />
-    </div>
-    <Footer />
-    <script>
-      /* Ce qui est sous l'écran attend d'y entrer pour paraître ; ce qu'on voit déjà ne bouge pas. */
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const { isIntersecting, target } of entries) {
-            if (!isIntersecting) continue;
-            target.classList.replace("waiting", "appearing");
-            observer.unobserve(target);
-          }
-        },
-        { rootMargin: "0px 0px -10% 0px" },
-      );
-      for (const element of document.querySelectorAll("[data-appear]")) {
-        /* L'ouverture montre tout jusqu'à la thèse du dernier paragraphe, et cache la suite. */
-        const shown = document.documentElement.hasAttribute("data-travelling")
-          ? !element.matches(".thesis ~ *")
-          : element.getBoundingClientRect().top < innerHeight;
-        if (shown) continue;
-        element.classList.add("waiting");
-        observer.observe(element);
-      }
-    </script>
+    <h1 lang="zh-Hant" role="img" aria-label={HOME_NAME.zh}>
+      {column.map((glyph) => (
+        <svg
+          viewBox={`0 0 ${glyph.width} ${glyph.height}`}
+          style={`width: ${(glyph.width / width) * 100}%`}
+          aria-hidden="true"
+        >
+          <path fill-rule="evenodd" d={glyph.path} />
+        </svg>
+      ))}
+    </h1>
   </body>
 </html>
+
+<style>
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+  }
+  h1 {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    width: min(50vw, 28svh);
+  }
+  svg {
+    display: block;
+    fill: currentColor;
+  }
+</style>

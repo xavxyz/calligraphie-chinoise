@@ -18,7 +18,7 @@ La pastille en haut de page montre le manifeste en chinois, en français, ou dan
 
 Preconditions: celles de l'index.
 
-- **Tout le parcours.** `node --run verify -- drive langue`. Il part de `/#p3`.
+- **Tout le parcours.** `node --run verify -- drive langue`. Il part de `/libre/#p3`.
 - **Souris.** Après le clic sur `FR`, le chinois du paragraphe 3 est caché et le paragraphe a bougé de moins de 2 px (étape `français`).
 - **Mémoire.** Après rechargement, la radio `Français` est cochée (étape `après-rechargement`).
 - **Clavier.** Deux flèches gauches mènent au chinois seul (étape `chinois-au-clavier`).
