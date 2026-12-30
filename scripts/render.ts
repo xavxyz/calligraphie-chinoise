@@ -213,10 +213,11 @@ async function differs(page: Page, a: Buffer, b: Buffer) {
   return count >= PIXELS;
 }
 
-/** L'empreinte de tout ce qui est publié. */
+/** L'empreinte de tout ce qui est publié, sauf le plan du site : aucune page ne le montre. */
 function fingerprint(dist: string) {
   const hash = createHash("sha256");
   for (const file of readdirSync(dist, { recursive: true, encoding: "utf8" }).sort()) {
+    if (file === "sitemap.xml") continue;
     if (statSync(join(dist, file)).isFile())
       hash.update(file).update(readFileSync(join(dist, file)));
   }
