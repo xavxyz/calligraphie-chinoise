@@ -5,18 +5,18 @@ La planche montre toutes les écritures relevées, groupées par caractère, cha
 ## Sub-features
 
 - `planche-compte` montre autant d'écritures que l'en-tête en annonce.
-- `planche-retour` ramène à l'accueil.
+- `planche-retour` ramène au manifeste.
 
 ## How to get to it (user POV)
 
-- Ouvrir l'adresse `/planche/`.
+- Ouvrir l'adresse `/libre/planche/`.
 
 ## Driving it with verify
 
 Preconditions: celles de l'index.
 
 - **Compter.** `node --run verify -- drive planche`. Le nombre de figures égale celui de l'en-tête et chaque écriture a une largeur.
-- **Revenir.** Le lien `Calligraphie libre` mène à `/`.
+- **Revenir.** Le lien `Calligraphie libre` mène à `/libre/`.
 
 ## Gotchas
 

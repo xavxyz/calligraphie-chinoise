@@ -67,8 +67,8 @@ Lire tout résultat du modèle avec le skill `/statechart` de pstack (`/pstack:s
 
 Le 2026-12-26, le code casse la promesse (issue #8). L'écouteur `hashchange` pose `data-arrived`, puis appelle `goToTarget()`. Si l'adresse n'a pas d'ancre, ou une ancre inconnue, `goToTarget()` ne défile pas : aucun `scroll` ne vient appeler `follow()`, et l'attribut reste.
 
-1. Ouvrir `/`, rester en haut.
-2. Passer à `/#inconnue` dans la barre d'adresse. Autre chemin : aller à `/#p5`, remonter en haut, puis « Précédent ».
+1. Ouvrir `/libre/`, rester en haut.
+2. Passer à `/libre/#inconnue` dans la barre d'adresse. Autre chemin : aller à `/libre/#p5`, remonter en haut, puis « Précédent ».
 3. L'écran est blanc jusqu'au prochain défilement.
 
 Vu dans Chrome en 1440 et en 390 px. Le correctif proposé est `follow();` à la fin de cet écouteur ; il est dans `FIX`, dans les deux scripts. Une fois la page corrigée, reporter le correctif dans l'action `Hashchange` : les deux commandes doivent répondre `VÉRIFIÉ`. Retirer alors cette section.
@@ -88,7 +88,7 @@ const context = await browser.newContext({
   reducedMotion: "no-preference",
 });
 const page = await context.newPage();
-await page.goto(`${origin}/`);
+await page.goto(`${origin}/libre/`);
 await settle(page);
 /* Suivre une ancre : location.hash. Défiler : page.mouse.wheel. Tourner : page.setViewportSize.
    Revenir : page.goBack. Recharger : page.reload. */

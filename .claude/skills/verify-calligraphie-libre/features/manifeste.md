@@ -11,8 +11,8 @@ Le lecteur descend les neuf paragraphes. Le 7 passe du carreau aux écritures li
 
 ## How to get to it (user POV)
 
-- Ouvrir `/` et défiler jusqu'en bas.
-- Ouvrir `/#p1` à `/#p9`.
+- Ouvrir `/libre/` et défiler jusqu'en bas.
+- Ouvrir `/libre/#p1` à `/libre/#p9`.
 
 ## Driving it with verify
 

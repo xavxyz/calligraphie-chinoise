@@ -1,6 +1,11 @@
-/** L'adresse publiée. Le domaine prévu, calligraphie-libre.fr, n'est pas encore acheté. */
-export const SITE_URL = "https://calligraphie-libre.netlify.app";
+/** L'adresse principale. Les autres y mènent en 301 : voir netlify.toml. */
+export const SITE_URL = "https://calligraphiechinoise.fr";
 
+/** Le nom de l'accueil. */
+export const HOME_NAME = { zh: "書法", fr: "Calligraphie chinoise" };
+
+/** Le manifeste, sous l'accueil. */
+export const MANIFESTO_PATH = "/libre/";
 export const SITE_NAME = { zh: "自由書法", fr: "Calligraphie libre" };
 
 export const LANGUAGE_MODES = [

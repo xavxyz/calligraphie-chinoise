@@ -14,9 +14,10 @@ import {
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
-import { extname, join } from "node:path";
+import { basename, extname, join } from "node:path";
 import { promisify } from "node:util";
 import { chromium, type Browser, type Page } from "playwright-core";
+import { MANIFESTO_PATH } from "../src/site.ts";
 
 const TYPES: Record<string, string> = {
   ".css": "text/css",
@@ -95,30 +96,34 @@ interface View {
   language: "zh" | "both" | "fr";
   motion: "no-preference" | "reduce";
 }
-const HOME_VIEWS: View[] = [
+const MANIFESTO_VIEWS: View[] = [
   ...([390, 1440] as const).flatMap((width) =>
     (["zh", "both", "fr"] as const).map((language): View => ({
-      path: "/",
+      path: MANIFESTO_PATH,
       width,
       language,
       motion: "no-preference",
     })),
   ),
-  { path: "/", width: 1024, language: "both", motion: "no-preference" },
-  { path: "/", width: 390, language: "both", motion: "reduce" },
-  { path: "/", width: 1440, language: "both", motion: "reduce" },
+  { path: MANIFESTO_PATH, width: 1024, language: "both", motion: "no-preference" },
+  { path: MANIFESTO_PATH, width: 390, language: "both", motion: "reduce" },
+  { path: MANIFESTO_PATH, width: 1440, language: "both", motion: "reduce" },
 ];
 
-/** Les vues d'un build : l'accueil, puis chaque autre page qu'il contient. */
+/** Les vues d'un build : le manifeste, puis chaque autre page qu'il contient. */
 const viewsOf = (dist: string) => [
-  ...HOME_VIEWS,
+  ...MANIFESTO_VIEWS,
   ...readdirSync(dist, { recursive: true, encoding: "utf8" })
-    .filter((file) => file.endsWith("/index.html"))
-    .flatMap((file) =>
-      ([390, 1440] as const).map((width): View => {
-        const path = `/${file.slice(0, -"index.html".length)}`;
-        return { path, width, language: "both", motion: "reduce" };
-      }),
+    .filter((file) => basename(file) === "index.html")
+    .map((file) => `/${file.slice(0, -"index.html".length)}`)
+    .filter((path) => path !== MANIFESTO_PATH)
+    .flatMap((path) =>
+      ([390, 1440] as const).map((width): View => ({
+        path,
+        width,
+        language: "both",
+        motion: "reduce",
+      })),
     ),
 ];
 

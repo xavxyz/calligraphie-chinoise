@@ -9,7 +9,7 @@ Un lien vers un paragraphe y mène directement, sans l'ouverture. Un rechargemen
 
 ## How to get to it (user POV)
 
-- Suivre un lien vers `/#p7`.
+- Suivre un lien vers `/libre/#p7`.
 - Recharger la page au milieu de la lecture.
 - Revenir en arrière depuis une autre page.
 
@@ -24,4 +24,4 @@ Preconditions: celles de l'index.
 ## Gotchas
 
 - La position n'est gardée qu'après l'ouverture : recharger plus haut rouvre la page vue de loin, et c'est voulu.
-- Passer de `/#p7` à `/` dans le même onglet ne recharge pas la page. Le parcours ajoute `?sans-ancre` pour repartir de zéro.
+- Passer de `/libre/#p7` à `/libre/` dans le même onglet ne recharge pas la page. Le parcours ajoute `?sans-ancre` pour repartir de zéro.

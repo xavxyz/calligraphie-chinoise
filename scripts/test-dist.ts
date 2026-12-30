@@ -5,10 +5,10 @@ import { SYSTEM_DRAWN } from "../src/characters.ts";
 import { FONT_FILES, openFont, undrawnCharacters } from "../src/fonts.ts";
 import { manifesto } from "../src/manifesto.ts";
 import { FIVE_STYLES, SIXTH_STYLE } from "../src/passages.ts";
-import { SITE_NAME } from "../src/site.ts";
+import { HOME_NAME, SITE_NAME } from "../src/site.ts";
 import { PHRASE, free, sameSource, writings } from "../src/writings.ts";
 
-const PAGE = "dist/index.html";
+const PAGE = "dist/libre/index.html";
 const page = load(readFileSync(PAGE, "utf8"));
 const fonts = Object.values(FONT_FILES).map(openFont);
 const problems: string[] = [];
@@ -116,8 +116,14 @@ const text = page("body")
 const undrawn = undrawnCharacters(text, fonts);
 if (undrawn.length > 0) problems.push(`Aucune police servie ne dessine : ${undrawn.join(" ")}`);
 
+/* L'accueil : 書法 en colonne, dessiné. */
+const home = load(readFileSync("dist/index.html", "utf8"))("h1");
+if (home.attr("aria-label") !== HOME_NAME.zh || home.find("svg path").length !== 2) {
+  problems.push(`L'accueil ne se lit plus ${HOME_NAME.zh}, ou n'a plus ses deux formes.`);
+}
+
 /* La planche montre chaque écriture relevée, une fois, avec sa pièce. */
-const board = load(readFileSync("dist/planche/index.html", "utf8"));
+const board = load(readFileSync("dist/libre/planche/index.html", "utf8"));
 const boardImage = load(readFileSync("dist/planche.svg", "utf8"), { xml: true });
 const boardPaths = new Set(
   boardImage("symbol path")
