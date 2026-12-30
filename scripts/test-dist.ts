@@ -1,5 +1,6 @@
 /** Après le build : la page porte les 18 paragraphes au caractère près, et ses polices la dessinent. */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { basename } from "node:path";
 import { load } from "cheerio";
 import { SYSTEM_DRAWN } from "../src/characters.ts";
 import { FONT_FILES, openFont, undrawnCharacters } from "../src/fonts.ts";
@@ -148,6 +149,20 @@ board("script, style").remove();
 const undrawnOnBoard = undrawnCharacters(board("body").text().replaceAll(SYSTEM_DRAWN, ""), fonts);
 if (undrawnOnBoard.length > 0) {
   problems.push(`Planche : aucune police servie ne dessine ${undrawnOnBoard.join(" ")}`);
+}
+
+/* Le plan du site donne l'adresse canonique de chaque page, et rien d'autre. */
+const plan = load(readFileSync("dist/sitemap.xml", "utf8"), { xml: true });
+const listed = plan("loc")
+  .toArray()
+  .map((loc) => plan(loc).text())
+  .sort();
+const canonical = readdirSync("dist", { recursive: true, encoding: "utf8" })
+  .filter((file) => basename(file) === "index.html")
+  .map((file) => load(readFileSync(`dist/${file}`, "utf8"))('link[rel="canonical"]').attr("href"))
+  .sort();
+if (listed.join() !== canonical.join()) {
+  problems.push(`Plan du site : ${listed.join(", ")}\n  pages : ${canonical.join(", ")}`);
 }
 
 if (problems.length > 0) {
